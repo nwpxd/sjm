@@ -1,0 +1,529 @@
+/* ============================================
+   SUPERETTE JEAN MONNET - Responsive Design
+   Breakpoints: 480px / 768px / 1024px / 1200px
+   ============================================ */
+
+/* --- Small mobile: < 480px --- */
+@media (max-width: 479px) {
+  .container {
+    padding: 0 var(--spacing-sm);
+  }
+
+  .hero__badge {
+    font-size: 0.7rem;
+    padding: 0.3rem 0.75rem;
+  }
+
+  .hero__title {
+    font-size: clamp(1.5rem, 7vw, 2rem);
+  }
+
+  .hero__subtitle {
+    font-size: 0.9rem;
+  }
+
+  .hero__info {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .hero__info-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+  }
+
+  .hero__info-number {
+    font-size: 1.25rem;
+  }
+
+  .gallery-grid {
+    gap: var(--spacing-xs);
+  }
+
+  /* Reset masonry on small mobile */
+  .gallery-item:nth-child(1),
+  .gallery-item:nth-child(4) {
+    grid-row: span 1;
+  }
+
+  .marquee__card {
+    width: 260px;
+    padding: 18px;
+  }
+
+  .services-extra__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .btn {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.9rem;
+    min-width: 120px;
+  }
+
+  .footer__brand p {
+    font-size: 0.85rem;
+  }
+
+  .page-header {
+    padding: calc(var(--header-height) + var(--spacing-md)) 0 var(--spacing-md);
+  }
+
+  .page-header h1 {
+    font-size: clamp(1.4rem, 6vw, 1.8rem);
+  }
+
+  .page-header .container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-xs);
+  }
+
+  .section-header p {
+    font-size: 0.95rem;
+  }
+
+  .advantage__title .neon-stat {
+    font-size: 2rem;
+  }
+}
+
+/* --- Mobile: < 768px --- */
+@media (max-width: 767px) {
+  /* Navigation mobile */
+  .nav__burger {
+    display: flex;
+  }
+
+  .nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 80%;
+    max-width: 320px;
+    height: 100vh;
+    height: 100dvh;
+    background-color: var(--color-primary);
+    padding: calc(var(--header-height) + var(--spacing-md)) var(--spacing-md) var(--spacing-md);
+    transition: right var(--transition-base);
+    box-shadow: -10px 0 40px rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    overflow-y: auto;
+    border-left: 1px solid rgba(233, 30, 138, 0.1);
+  }
+
+  .nav.open {
+    right: 0;
+  }
+
+  .nav__list {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .nav__link {
+    display: block;
+    padding: 1rem 0;
+    font-size: 0.9rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    letter-spacing: 2px;
+  }
+
+  .header__cta {
+    display: none;
+  }
+
+  .nav__cta-mobile {
+    display: block;
+    margin-top: var(--spacing-md);
+  }
+
+  .nav-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 998;
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--transition-base);
+  }
+
+  .nav-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* Hero — stack vertically, hide image clip */
+  .hero {
+    min-height: auto;
+    min-height: calc(100vh - var(--header-height));
+    min-height: calc(100dvh - var(--header-height));
+    padding: calc(var(--header-height) + var(--spacing-lg)) 0 var(--spacing-lg);
+  }
+
+  .hero--bg::before,
+  .hero--bg::after {
+    display: none;
+  }
+
+  .hero--bg {
+    background: url('../img/devanture-superette-jean-monnet-vitrolles.jpeg') center/cover no-repeat;
+  }
+
+  .hero--bg .hero__bg-pattern {
+    background: rgba(13, 13, 26, 0.8);
+  }
+
+  .hero__title {
+    font-size: clamp(1.75rem, 6vw, 2.25rem);
+  }
+
+  .hero__subtitle {
+    font-size: 1rem;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+  }
+
+  .hero__info {
+    gap: var(--spacing-md);
+    flex-wrap: wrap;
+  }
+
+  .hero__info-number {
+    font-size: 1.5rem;
+  }
+
+  /* Grids — 1 col mobile */
+  .card-grid,
+  .card-grid--4,
+  .card-grid--5,
+  .product-categories {
+    grid-template-columns: 1fr;
+  }
+
+  /* Reset 2-col span */
+  .card-grid--5 .card:first-child {
+    grid-column: span 1;
+  }
+
+  .card-grid--5 .card:first-child .card__image {
+    aspect-ratio: 16 / 10;
+  }
+
+  .marquee__card {
+    width: 280px;
+    padding: 22px;
+  }
+
+  .services-extra__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Reset masonry */
+  .gallery-item:nth-child(1),
+  .gallery-item:nth-child(4) {
+    grid-row: span 1;
+  }
+
+  .gallery-item {
+    aspect-ratio: 4/3;
+  }
+
+  .advantages,
+  .advantages--3 {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+
+  .advantage {
+    padding: var(--spacing-sm) 0;
+    border-left: 2px solid rgba(233, 30, 138, 0.2);
+    padding-left: var(--spacing-md);
+  }
+
+  .about-grid,
+  .about-grid--reverse,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-grid--reverse {
+    direction: ltr;
+  }
+
+  .about-values {
+    grid-template-columns: 1fr;
+  }
+
+  /* Page header */
+  .page-header {
+    padding: calc(var(--header-height) + var(--spacing-lg)) 0 var(--spacing-lg);
+  }
+
+  .page-header .container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-xs);
+  }
+
+  /* Footer */
+  .footer__grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    text-align: center;
+  }
+
+  /* Sections */
+  .section {
+    padding: var(--spacing-lg) 0;
+  }
+
+  .container {
+    padding: 0 var(--spacing-sm);
+  }
+
+  /* Hours card */
+  .hours-card {
+    padding: var(--spacing-md);
+  }
+
+  /* Contact form */
+  .contact-form {
+    padding: var(--spacing-md);
+  }
+
+  /* Map */
+  .map-container iframe {
+    height: 280px;
+  }
+
+  /* CTA banner */
+  .cta-banner .btn {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  /* Product category */
+  .product-category__image {
+    height: 180px;
+  }
+}
+
+/* --- Tablet: 768px - 1023px --- */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .nav__burger {
+    display: flex;
+  }
+
+  .nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 50%;
+    max-width: 400px;
+    height: 100vh;
+    height: 100dvh;
+    background-color: var(--color-primary);
+    padding: calc(var(--header-height) + var(--spacing-md)) var(--spacing-md) var(--spacing-md);
+    transition: right var(--transition-base);
+    box-shadow: -10px 0 40px rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    border-left: 1px solid rgba(233, 30, 138, 0.1);
+  }
+
+  .nav.open {
+    right: 0;
+  }
+
+  .nav__list {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .nav__link {
+    display: block;
+    padding: 1rem 0;
+    font-size: 0.9rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .nav-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 998;
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--transition-base);
+  }
+
+  .nav-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* Hero — show image but smaller */
+  .hero--bg::before {
+    width: 45%;
+    clip-path: polygon(20% 0, 100% 0, 100% 100%, 0% 100%);
+  }
+
+  .hero--bg::after {
+    width: 45%;
+    clip-path: polygon(20% 0, 100% 0, 100% 100%, 0% 100%);
+  }
+
+  .card-grid,
+  .card-grid--4,
+  .card-grid--5,
+  .product-categories,
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Reset 2-col span for 5-grid on tablet */
+  .card-grid--5 .card:first-child {
+    grid-column: span 2;
+  }
+
+  /* Reset masonry on tablet */
+  .gallery-item:nth-child(1),
+  .gallery-item:nth-child(4) {
+    grid-row: span 1;
+  }
+
+  .gallery-item {
+    aspect-ratio: 4/3;
+  }
+
+  .advantages,
+  .advantages--3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .about-values {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* --- Desktop small: 1024px - 1199px --- */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .card-grid--5 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .card-grid--5 .card:first-child {
+    grid-column: span 2;
+  }
+
+  .product-categories {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* --- Desktop large: 1200px+ --- */
+@media (min-width: 1200px) {
+  .hero__content {
+    max-width: 550px;
+  }
+
+  .card-grid--5 {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  /* On 5-col desktop, first card spans 2 */
+  .card-grid--5 .card:first-child {
+    grid-column: span 2;
+  }
+}
+
+/* --- Accessibility: prefers-reduced-motion --- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .fade-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero--bg {
+    animation: none;
+  }
+
+  .nav__burger span {
+    transition: none;
+  }
+
+  .gallery-item:hover .gallery-item__image,
+  .card:hover .card__image img,
+  .product-category:hover .product-category__image img {
+    transform: none;
+  }
+}
+
+/* --- Print --- */
+@media print {
+  .header,
+  .footer,
+  .scroll-top,
+  .nav__burger,
+  .cta-banner,
+  .lightbox,
+  .toast {
+    display: none !important;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: var(--spacing-md) 0;
+  }
+
+  .section {
+    padding: var(--spacing-md) 0;
+  }
+
+  body {
+    color: #000;
+    background: #fff;
+  }
+
+  a {
+    color: #000;
+    text-decoration: underline;
+  }
+}
